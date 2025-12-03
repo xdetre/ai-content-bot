@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 from backend.app.crud.user import get_user_by_telegram_id, create_or_update_user
 from backend.app.db import SessionLocal
 
-# Настройка логирования
+# Настройка логированияя
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
