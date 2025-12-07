@@ -49,5 +49,6 @@ async def generate(payload: TextIn):
 
         if not user:
             raise HTTPException(status_code=404, detail="API key not set for this user")
-    logging.info(f"Запрос на генерацию: text={payload.text[:50]}")
-    return await generate_text("deepseek-chat", payload.api_key, payload.text)
+        
+        logging.info(f"Запрос на генерацию: text={payload.text[:50]}")
+        return await generate_text("deepseek-chat", user.api_key, payload.text)
