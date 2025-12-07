@@ -5,8 +5,6 @@ import asyncio
 async def generate_text(model: str, api_key: str, text: str):
     logging.info(f"Вызов генерации модели {model} с текстом: {text[:50]}")
 
-    # Увеличиваем таймаут для API до 2 минут (120 секунд)
-    # В OpenAI SDK timeout можно передать как число (float)
     api_timeout = 120.0
     
     client = OpenAI(
@@ -23,7 +21,6 @@ async def generate_text(model: str, api_key: str, text: str):
             lambda: client.chat.completions.create(
                 model=model,
                 messages=[{"role": "user", "content": text}],
-                timeout=api_timeout
             )
         )
 
